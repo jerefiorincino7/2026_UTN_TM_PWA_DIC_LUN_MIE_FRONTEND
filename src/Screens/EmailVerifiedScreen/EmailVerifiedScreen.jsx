@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react'
 import { Link, useParams } from 'react-router'
-import useRequest from '../../hooks/useRequest'
+import useRequest from '../../Hooks/useRequest'
 import { verifyEmail } from '../../services/authService'
 import './EmailVerifiedScreen.css'
 

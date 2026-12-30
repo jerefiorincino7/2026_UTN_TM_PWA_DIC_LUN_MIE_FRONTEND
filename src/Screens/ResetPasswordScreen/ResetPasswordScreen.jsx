@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
-import useForm from '../../hooks/useForm'
-import useRequest from '../../hooks/useRequest'
-import PasswordInput from '../../components/PasswordInput'
+import useForm from '../../Hooks/useForm'
+import useRequest from '../../Hooks/useRequest'
+import PasswordInput from '../../Components/PasswordInput'
 import { resetPassword } from '../../services/authService'
 import './ResetPasswordScreen.css'
 

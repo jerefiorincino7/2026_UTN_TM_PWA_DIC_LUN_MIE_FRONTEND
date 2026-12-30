@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router'
-import useForm from '../../hooks/useForm'
-import useRequest from '../../hooks/useRequest'
+import useForm from '../../Hooks/useForm'
+import useRequest from '../../Hooks/useRequest'
 import { forgotPassword } from '../../services/authService'
 import './ForgotPasswordScreen.css'
 

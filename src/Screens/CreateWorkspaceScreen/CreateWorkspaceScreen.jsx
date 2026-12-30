@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react'
 import { Link, useNavigate } from 'react-router'
-import useAuth from '../../hooks/useAuth'
-import useForm from '../../hooks/useForm'
-import useRequest from '../../hooks/useRequest'
+import useAuth from '../../Hooks/useAuth'
+import useForm from '../../Hooks/useForm'
+import useRequest from '../../Hooks/useRequest'
 import { createWorkspace } from '../../services/workspaceService'
 import './CreateWorkspaceScreen.css'
 

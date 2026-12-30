@@ -1,6 +1,6 @@
 import React from 'react'
-import useForm from '../../hooks/useForm'
-import useRequest from '../../hooks/useRequest'
+import useForm from '../../Hooks/useForm'
+import useRequest from '../../Hooks/useRequest'
 import { resendVerificationEmail } from '../../services/authService'
 import { Link } from 'react-router'
 import './ResendVerificationEmailScreen.css'
