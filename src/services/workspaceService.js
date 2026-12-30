@@ -1,4 +1,6 @@
-const URL_BACKEND = 'http://localhost:8080'
+import ENVIRONMENT from "../config/environment"
+
+const URL_BACKEND = ENVIRONMENT.URL_BACKEND
 
 export async function getWorkspaces (access_token){
     const response = await fetch(
