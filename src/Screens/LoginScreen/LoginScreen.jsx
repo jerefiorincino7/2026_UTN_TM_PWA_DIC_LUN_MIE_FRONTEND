@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react'
 import { login } from '../../services/authService'
-import useForm from '../../hooks/useForm'
-import useRequest from '../../hooks/useRequest'
-import useAuth from '../../hooks/useAuth'
-import PasswordInput from '../../components/PasswordInput'
+import useForm from '../../Hooks/useForm'
+import useRequest from '../../Hooks/useRequest'
+import useAuth from '../../Hooks/useAuth'
+import PasswordInput from '../../Components/PasswordInput'
 import { Link, useNavigate } from 'react-router'
 import './LoginScreen.css'
 
