@@ -1,0 +1,524 @@
+/* ==========================================================================
+    HomeScreen (estilo Slack)
+   ========================================================================== */
+
+.home-screen {
+    min-height: 100dvh;
+    background-color: var(--color-bg);
+}
+
+/* Cabecera morada con borde inferior inclinado */
+.home-hero {
+    padding: 20px 24px 190px;
+    background-color: var(--color-primary-hover);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 36px));
+}
+
+.home-nav {
+    width: 100%;
+    max-width: 1080px;
+    min-height: 40px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.home-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px;
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    color: #FFFFFF;
+    cursor: pointer;
+}
+
+.home-brand-logo {
+    width: 26px;
+    height: 26px;
+}
+
+.home-brand-wordmark {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+}
+
+.home-brand:hover .home-brand-wordmark {
+    text-decoration: underline;
+}
+
+.home-brand:focus-visible,
+.home-logout:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 2px;
+}
+
+.home-nav-user {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.home-user-name {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.home-logout {
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.home-logout:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.home-greeting {
+    margin-top: 64px;
+    padding: 0 16px;
+    text-align: center;
+}
+
+.home-greeting-title {
+    font-size: clamp(32px, 5vw, 46px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    color: #FFFFFF;
+    text-wrap: balance;
+}
+
+.home-greeting-subtitle {
+    margin-top: 12px;
+    font-size: 17px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Contenido principal superpuesto al borde de la cabecera */
+.home-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1080px;
+    margin: -150px auto 0;
+    padding: 0 24px 64px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+    gap: 32px;
+    align-items: start;
+}
+
+.home-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.home-section-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+    Card "Mis espacios de trabajo"
+   ========================================================================== */
+
+.home-card {
+    overflow: hidden;
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    box-shadow:
+        0 0 0 1px rgba(29, 28, 29, 0.08),
+        0 18px 48px rgba(0, 0, 0, 0.2);
+}
+
+.home-card-tabs {
+    display: flex;
+    padding: 0 20px;
+    border-bottom: 1px solid #E8E8E8;
+}
+
+.home-tab {
+    padding: 14px 0 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1D1C1D;
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    cursor: default;
+}
+
+.home-tab--active {
+    border-bottom-color: var(--color-primary);
+}
+
+.home-list-caption {
+    padding: 14px 20px 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+.home-list {
+    max-height: 390px;
+    margin: 0;
+    padding: 4px 8px 8px;
+    overflow-y: auto;
+    list-style: none;
+    scrollbar-width: thin;
+    scrollbar-color: #B6B6B6 transparent;
+}
+
+.home-workspace-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 12px;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.home-workspace-item:hover {
+    background-color: #F6F6F6;
+}
+
+.home-workspace-item:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+    background-color: #F6F6F6;
+}
+
+.home-workspace-avatar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.home-workspace-avatar-dot {
+    width: 10px;
+    height: 10px;
+    background-color: rgba(255, 255, 255, 0.88);
+    border-radius: 50%;
+}
+
+.home-workspace-info {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.home-workspace-name {
+    overflow: hidden;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1D1C1D;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.home-workspace-members {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
+
+.home-member-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 4px;
+}
+
+.home-member-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.home-workspace-action {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-link);
+    white-space: nowrap;
+}
+
+.home-workspace-arrow {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.15s ease;
+}
+
+.home-workspace-item:hover .home-workspace-arrow,
+.home-workspace-item:focus-visible .home-workspace-arrow {
+    transform: translateX(3px);
+}
+
+/* Estados: cargando, vacío y error */
+.home-state {
+    margin: 0;
+    padding: 36px 20px;
+    font-size: 15px;
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+.home-state--error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-error);
+}
+
+.home-retry-button {
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-primary);
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-primary);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.home-retry-button:hover {
+    background-color: #F8F0F8;
+}
+
+/* Pie de la card */
+.home-card-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 20px 18px;
+    border-top: 1px solid #E8E8E8;
+}
+
+.home-create-button {
+    align-self: flex-start;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-link);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    text-align: left;
+}
+
+.home-create-button:hover {
+    color: var(--color-link-hover);
+    text-decoration: underline;
+}
+
+.home-footer-help {
+    font-size: 13px;
+    color: #1D1C1D;
+}
+
+.home-footer-link {
+    padding: 0;
+    font-size: inherit;
+    color: var(--color-link);
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.home-footer-link:hover {
+    color: var(--color-link-hover);
+    text-decoration: underline;
+}
+
+.home-create-button:focus-visible,
+.home-footer-link:focus-visible,
+.home-retry-button:focus-visible,
+.home-invite-button:focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* ==========================================================================
+    Columna lateral: invitar socios
+   ========================================================================== */
+
+.home-sidebar-app {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    background: conic-gradient(#36C5F0 0 25%, #2EB67D 0 50%, #ECB22E 0 75%, #E01E5A 0);
+}
+
+.home-sidebar-app span {
+    width: 6px;
+    height: 6px;
+    background-color: #FFFFFF;
+    border-radius: 50%;
+}
+
+.home-invite-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px;
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    box-shadow:
+        0 0 0 1px rgba(29, 28, 29, 0.08),
+        0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.home-invite-text h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1D1C1D;
+}
+
+.home-invite-text p {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--color-text-muted);
+}
+
+.home-invite-button {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1D1C1D;
+    text-decoration: none;
+    background-color: #FFFFFF;
+    border: 1px solid #868686;
+    border-radius: 8px;
+    transition: background-color 0.15s ease;
+}
+
+.home-invite-button:hover {
+    background-color: #F8F8F8;
+}
+
+.home-invite-illustration {
+    width: 84px;
+    height: 84px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #F3E8FF;
+    border-radius: 50%;
+}
+
+.home-invite-illustration svg {
+    width: 42px;
+    height: 42px;
+}
+
+/* ==========================================================================
+    Responsive y accesibilidad
+   ========================================================================== */
+
+@media (max-width: 900px) {
+    .home-content {
+        max-width: 680px;
+        margin-top: -132px;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .home-sidebar {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .home-hero {
+        padding: 16px 16px 160px;
+    }
+
+    .home-user-name {
+        display: none;
+    }
+
+    .home-greeting {
+        margin-top: 44px;
+    }
+
+    .home-content {
+        margin-top: -118px;
+        padding: 0 16px 40px;
+    }
+
+    .home-list {
+        max-height: none;
+    }
+
+    .home-workspace-item {
+        gap: 10px;
+        padding: 10px 8px;
+    }
+
+    .home-workspace-avatar {
+        width: 42px;
+        height: 42px;
+    }
+
+    .home-workspace-action {
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-logout,
+    .home-workspace-item,
+    .home-workspace-arrow,
+    .home-invite-button {
+        transition: none;
+    }
+}
