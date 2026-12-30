@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import { useNavigate } from 'react-router'
-import useAuth from '../../hooks/useAuth'
-import useRequest from '../../hooks/useRequest'
+import useAuth from '../../Hooks/useAuth'
+import useRequest from '../../Hooks/useRequest'
 import { getWorkspaces } from '../../services/workspaceService'
 import './HomeScreen.css'
 
